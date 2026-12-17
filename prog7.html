@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>JSON Conversion and Hashing</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: lightblue;
+            padding: 20px;
+        }
+
+        input,
+        button {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        pre {
+            background: white;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>JSON Conversion and Hashing</h2>
+
+    <h3>a) JSON String to JavaScript Object</h3>
+    <input type="text" id="jsonInput" placeholder='{"name":"Aakash","age":"20"}'>
+    <button onclick="convertJSON()">Convert</button>
+
+    <h3>b) JSON to Date</h3>
+    <input type="date" id="dateInput">
+    <button onclick="convertDate()">Convert</button>
+
+    <h3>c) JSON to CSV</h3>
+    <input type="text" id="csvJson" placeholder='{"name":"Aakash","age":"20"}'>
+    <button onclick="toCSV()">Convert to CSV</button>
+
+    <h3>CSV to JSON</h3>
+    <textarea id="csvInput" placeholder="name,age
+Aakash,20"></textarea>
+    <button onclick="toJSON()">Convert to JSON</button>
+
+    <h3>d) String Hashing</h3>
+    <input type="text" id="hashInput" placeholder="Enter a string">
+    <button onclick="generateHash()">Hash</button>
+
+    <h3>Output</h3>
+    <pre id="out"></pre>
+
+    <script>
+
+        // a) JSON String to JavaScript Object
+        function convertJSON() {
+            try {
+                let obj = JSON.parse(
+                    document.getElementById("jsonInput").value
+                );
+
+                document.getElementById("out").textContent =
+                    "JavaScript Object:\n" +
+                    "Name: " + obj.name +
+                    "\nAge: " + obj.age;
+            }
+            catch (e) {
+                document.getElementById("out").textContent =
+                    "Invalid JSON!";
+            }
+        }
+
+        // b) JSON to Date
+        function convertDate() {
+            let d = JSON.parse(JSON.stringify({
+                date: document.getElementById("dateInput").value
+            }));
+
+            let date = new Date(d.date);
+
+            document.getElementById("out").textContent =
+                "Date: " + date.toDateString();
+        }
+
+        // c) JSON to CSV
+        function toCSV() {
+            try {
+                let obj = JSON.parse(
+                    document.getElementById("csvJson").value
+                );
+
+                let csv = Object.keys(obj).join(",") + "\n" +
+                    Object.values(obj).join(",");
+
+                document.getElementById("out").textContent =
+                    "CSV Output:\n" + csv;
+            }
+            catch (e) {
+                document.getElementById("out").textContent =
+                    "Invalid JSON!";
+            }
+        }
+
+        // CSV to JSON
+        function toJSON() {
+            try {
+                let csv = document.getElementById("csvInput").value;
+
+                let lines = csv.trim().split("\n");
+
+                let keys = lines[0].split(",");
+                let values = lines[1].split(",");
+
+                let obj = {};
+
+                keys.forEach((key, i) => {
+                    obj[key.trim()] = values[i].trim();
+                });
+
+                document.getElementById("out").textContent =
+                    "JSON Output:\n" + JSON.stringify(obj, null, 2);
+            }
+            catch (e) {
+                document.getElementById("out").textContent =
+                    "Invalid CSV!";
+            }
+        }
+
+        // d) String Hashing
+        function generateHash() {
+            let hash = 0;
+            let str = document.getElementById("hashInput").value;
+
+            for (let c of str) {
+                hash = ((hash << 5) - hash +
+                    c.charCodeAt(0)) | 0;
+            }
+
+            document.getElementById("out").textContent =
+                "String: " + str +
+                "\nHash: " + hash;
+        }
+
+    </script>
+
+</body>
+
+</html>
